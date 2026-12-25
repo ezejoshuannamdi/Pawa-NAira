@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { Activity, ChevronDown, Menu, Search, ShieldCheck, Trophy, Wallet, CircleHelp, X, UserRound } from "lucide-react";
 type Match={id:number;league:string;time:string;home:string;away:string;odds:string[]};
 type AccountUser={id:string;displayName:string;email:string;phone:string;accountStatus:string};
@@ -26,7 +26,7 @@ export default function Home(){
  };
  const totalOdds=selected.reduce((n,p)=>n*Number(p.odd),1);
  const potential=Number(stake||0)*totalOdds;
- async function submitAuth(e:React.FormEvent<HTMLFormElement>){
+ async function submitAuth(e:FormEvent<HTMLFormElement>){
   e.preventDefault();setAuthLoading(true);setAuthMessage("");
   const form=new FormData(e.currentTarget);
   const payload:Record<string,string>={email:String(form.get("email")||""),password:String(form.get("password")||"")};
